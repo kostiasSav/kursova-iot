@@ -38,7 +38,7 @@ static const int   WIFI_CHANNEL = 6;            // прискорює підкл
 static const char *MQTT_HOST = "broker.hivemq.com";
 static const int   MQTT_PORT = 1883;
 
-static const int   VARIANT   = 0;               // <- ваш номер варіанта
+static const int   VARIANT   = 0;               // <- ваш номер варіанта, без нуля попереду
 static const char *DEVICE_ID = "esp32-000";     // <- esp32-<номер варіанта>
 
 static const unsigned long PUBLISH_INTERVAL_MS = 10000;
@@ -156,6 +156,19 @@ void setup() {
 
   if (VARIANT == 0) {
     Serial.println("!! Вкажіть свій номер варіанта та DEVICE_ID у налаштуваннях");
+  }
+
+  // Номер у VARIANT і в DEVICE_ID має збігатися. Типова помилка — нуль
+  // попереду: у C число 066 вісімкове, тобто 54, і вузол публікував би
+  // в чужий топік. Номер у рядку DEVICE_ID читається як десятковий.
+  int deviceNumber = atoi(DEVICE_ID + 6);          // "esp32-066" -> 66
+  if (VARIANT != 0 && VARIANT != deviceNumber) {
+    Serial.printf("!! VARIANT = %d, а номер у DEVICE_ID = %d\n", VARIANT, deviceNumber);
+    Serial.println("!! Напишіть VARIANT без нуля попереду (66, а не 066): у C");
+    Serial.println("!! число з нулем попереду вісімкове. Вузол зупинено.");
+    while (true) {
+      delay(1000);
+    }
   }
 
   dht.begin();
