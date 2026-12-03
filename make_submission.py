@@ -190,7 +190,7 @@ def main() -> int:
 
     print()
     print(f"Обидва файли — у папці проєкту ({HERE}).")
-    print("Здайте в Google Classroom, у завдання курсового проєкту (посібник, крок 7.10):")
+    print("Здайте в Google Classroom, у завдання курсової роботи (посібник, крок 7.10):")
     print(f"  {archive.name}")
     print(f"  {copy.name}")
     print(f"  {stem}_записка.pdf (або .docx) — так назвіть свою записку")
